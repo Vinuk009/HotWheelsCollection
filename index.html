@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="My Wheels">
+<meta name="theme-color" content="#0b3d91">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon.png">
+<title>My Wheels</title>
+<style>
+:root{--bg:#f4f5f8;--card:#fff;--ink:#14171f;--mut:#667085;--line:#dde0e7;--blue:#0b3d91;--red:#d92d20;--green:#067647}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1115;--card:#1a1d24;--ink:#eef0f4;--mut:#98a2b3;--line:#2d323c}}
+*{box-sizing:border-box}
+body{margin:0;font:16px -apple-system,system-ui,sans-serif;background:var(--bg);color:var(--ink);padding-bottom:calc(80px + env(safe-area-inset-bottom))}
+header{background:var(--blue);color:#fff;padding:calc(14px + env(safe-area-inset-top)) 16px 14px;font-weight:800;font-size:20px;border-bottom:5px solid #ff6a00}
+main{padding:14px;max-width:640px;margin:auto}
+[hidden]{display:none!important}
+input,button{font:inherit;color:inherit}
+input[type=text],input[type=url],input[type=password],input[type=search],input[type=date]{width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+label{display:block;font-size:13px;color:var(--mut);margin-top:10px}
+.btn{display:block;width:100%;padding:14px;margin-top:10px;border:0;border-radius:12px;background:var(--blue);color:#fff;font-weight:700;text-align:center}
+.btn.alt{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.btn.del{background:var(--red)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#preview{width:100%;max-height:320px;object-fit:contain;border-radius:12px;margin-top:10px}
+.banner{padding:14px;border-radius:12px;margin-top:12px;font-weight:700;color:#fff;background:var(--green)}
+.banner.dup{background:var(--red)}
+.pick{display:block;width:100%;text-align:left;padding:10px;margin-top:6px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+.row{display:flex;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px;margin-top:10px;width:100%;text-align:left}
+.row img{width:76px;height:76px;object-fit:cover;border-radius:8px}
+.row small{color:var(--mut);display:block}
+nav{position:fixed;bottom:0;left:0;right:0;display:grid;grid-template-columns:repeat(4,1fr);background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+nav button{background:none;border:0;padding:14px 4px;font-size:13px;color:var(--mut)}
+nav button.on{color:var(--ink);font-weight:800}
+#msg{min-height:20px;font-size:14px;color:var(--mut);margin-top:8px}
+</style>
+</head>
+<body>
+<header>My Wheels</header>
+<main>
+<div id="msg" role="status"></div>
+
+<section id="add">
+  <div id="start">
+    <label class="btn">Take photo<input id="cam" type="file" accept="image/*" capture="environment" hidden></label>
+    <label class="btn alt">Choose from Photos<input id="lib" type="file" accept="image/*" hidden></label>
+  </div>
+  <form id="form" hidden>
+    <img id="preview" alt="Photo of the car">
+    <button class="btn alt" type="button" id="rotate">Rotate photo</button>
+    <div id="banner" class="banner"></div>
+    <div id="matches"></div>
+    <label>Car name<input type="text" id="f_name" required></label>
+    <div class="two">
+      <label>Card code (e.g. JJK67)<input type="text" id="f_code" autocapitalize="characters"></label>
+      <label>Brand<input type="text" id="f_brand"></label>
+      <label>Year<input type="text" id="f_year" inputmode="numeric"></label>
+      <label>Case<input type="text" id="f_case"></label>
+      <label>Series<input type="text" id="f_series"></label>
+      <label>No. in series<input type="text" id="f_seriesNo"></label>
+      <label>Collector no.<input type="text" id="f_number"></label>
+      <label>Colour<input type="text" id="f_color"></label>
+      <label>Price paid<input type="text" id="f_price" inputmode="decimal"></label>
+      <label>Date bought<input type="date" id="f_date"></label>
+    </div>
+    <label><input type="checkbox" id="f_dup"> Save as duplicate</label>
+    <button class="btn" type="submit">Save</button>
+    <button class="btn alt" type="button" id="cancel">Cancel</button>
+  </form>
+</section>
+
+<section id="list" hidden>
+  <input type="search" id="q" placeholder="Search name, brand, series, year">
+  <div id="rows"></div>
+</section>
+
+<section id="settings" hidden>
+  <label>Apps Script web app URL<input type="url" id="s_url"></label>
+  <label>Secret key<input type="password" id="s_secret"></label>
+  <button class="btn" id="s_save">Save settings</button>
+  <button class="btn alt" id="s_catalog">Update case lists</button>
+  <button class="btn alt" id="s_sync">Upload and back up now</button>
+  <button class="btn alt" id="s_restore">Restore from Drive backup</button>
+  <div id="info"></div>
+</section>
+</main>
+<nav>
+  <button data-tab="add" class="on">Add</button>
+  <button data-tab="mine">Collection</button>
+  <button data-tab="dups">Duplicates</button>
+  <button data-tab="settings">Settings</button>
+</nav>
+<script src="app.js"></script>
+</body>
+</html>
